@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Hormones Matching Quiz</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="thumbnail.svg">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="thumbnail.svg" alt="App Icon" class="app-logo">
+            <h1>Plant Hormones Challenge</h1>
+            <p>Match the hormone to its function!</p>
+        </header>
+
+        <section id="game-area" class="game-section">
+            <div class="score-board">
+                <div class="stats">
+                    <span id="score">Score: 0</span>
+                    <span id="time">Time: 00:00</span>
+                </div>
+                <div class="controls">
+                    <button id="check-btn" class="control-btn">Check Answers</button>
+                    <button id="key-btn" class="control-btn">Answer Key</button>
+                    <button id="reset-btn" class="control-btn">Reset</button>
+                    <button id="exit-btn" class="control-btn">Exit</button>
+                </div>
+            </div>
+
+            <div class="matching-container">
+                <div class="column" id="hormones-list">
+                    <!-- Hormones will be injected here -->
+                </div>
+                <div class="column" id="functions-list">
+                    <!-- Functions will be injected here -->
+                </div>
+                <canvas id="connections-canvas"></canvas>
+            </div>
+            <div id="match-feedback" class="feedback"></div>
+        </section>
+
+        <section id="mcq-section" class="mcq-section hidden">
+            <h2>Knowledge Check</h2>
+            <div id="mcq-container">
+                <!-- MCQs will be injected here -->
+            </div>
+            <button id="check-mcq-btn" class="control-btn action-btn">Check Answers</button>
+            <div id="mcq-result" class="result-display"></div>
+        </section>
+
+        <div id="answer-key-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h3>Answer Key</h3>
+                <ul id="key-list"></ul>
+                <button id="close-key-btn" class="control-btn">Close</button>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>Did you find this helpful?</p>
+            <div class="feedback-buttons">
+                <button id="like-btn" class="feedback-btn" title="I like this">
+                    <!-- Thumbs Up SVG -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                        </path>
+                    </svg>
+                    <span id="like-count">12</span>
+                </button>
+                <button id="dislike-btn" class="feedback-btn" title="I dislike this">
+                    <!-- Thumbs Down SVG -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,459 @@
+:root {
+    --primary-color: #2e7d32;
+    --secondary-color: #81c784;
+    --accent-color: #ffca28;
+    --bg-color: #f1f8e9;
+    --text-color: #1b5e20;
+    --card-bg: #ffffff;
+    --error-color: #e57373;
+    --success-color: #66bb6a;
+    --neutral-line: #42a5f5;
+    /* Blue for tentative matches */
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.app-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+p {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Score Board & Controls */
+.score-board {
+    display: flex;
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    align-items: center;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: var(--accent-color);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #333;
+    transition: transform 0.2s, background 0.2s;
+    font-size: 0.9rem;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    background: #ffecb3;
+}
+
+#exit-btn {
+    background: #ef5350;
+    /* Red for exit */
+    color: white;
+}
+
+#exit-btn:hover {
+    background: #d32f2f;
+}
+
+/* Matching Container */
+.matching-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    gap: 30px;
+    min-height: 400px;
+    /* Ensure space for canvas */
+    padding: 10px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* More space between items */
+    width: 40%;
+    z-index: 2;
+    /* Above canvas */
+}
+
+.item {
+    background: white;
+    border: 2px solid var(--secondary-color);
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 70px;
+    font-weight: 500;
+    user-select: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    font-size: 0.95rem;
+}
+
+.item:hover {
+    border-color: var(--primary-color);
+    background-color: #f1f8e9;
+}
+
+.item.selected {
+    background-color: #e8f5e9;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--primary-color);
+    /* thicker border effect */
+}
+
+.item.correct-match {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+    pointer-events: none;
+}
+
+.item.wrong-match {
+    background-color: var(--error-color);
+    color: white;
+    border-color: var(--error-color);
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* MCQ Section */
+.mcq-section {
+    margin-top: 30px;
+    border-top: 2px dashed #ddd;
+    padding-top: 30px;
+}
+
+.mcq-section.hidden {
+    display: none;
+}
+
+.mcq-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.mcq-item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.mcq-question {
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.mcq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mcq-option {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mcq-option:hover {
+    background: #e8f5e9;
+}
+
+.mcq-option.selected {
+    background: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+.mcq-option.correct {
+    background: var(--success-color);
+    color: white;
+}
+
+.mcq-option.incorrect {
+    background: var(--error-color);
+    color: white;
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    margin: 20px auto 0;
+    padding: 12px;
+    font-size: 1.1rem;
+    background: var(--primary-color);
+    color: white;
+}
+
+.action-btn:hover {
+    background: #1b5e20;
+}
+
+.result-display {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Overlay for Answer Key */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.overlay-content ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.overlay-content li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 1rem;
+}
+
+.overlay-content li strong {
+    color: var(--primary-color);
+}
+
+.overlay-content button {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .score-board {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stats {
+        justify-content: space-around;
+        margin-bottom: 10px;
+    }
+
+    .controls {
+        justify-content: space-around;
+    }
+
+    .control-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 0.8rem;
+    }
+
+    .matching-container {
+        gap: 10px;
+    }
+
+    .column {
+        width: 45%;
+    }
+
+    .item {
+        font-size: 0.8rem;
+        padding: 5px;
+        min-height: 60px;
+    }
+}
+
+/* Footer & Feedback */
+.app-footer {
+    border-top: 1px solid #eee;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    color: #666;
+}
+
+.app-footer p {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.feedback-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.feedback-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feedback-btn svg {
+    stroke: #757575;
+    fill: none;
+    transition: all 0.2s;
+}
+
+.feedback-btn:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+.feedback-btn.active {
+    background: #e8f5e9;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.feedback-btn.active svg {
+    stroke: var(--primary-color);
+    fill: var(--secondary-color);
+}
+
+#dislike-btn.active {
+    background: #ffebee;
+    border-color: #ef5350;
+    color: #ef5350;
+}
+
+#dislike-btn.active svg {
+    stroke: #ef5350;
+    fill: #ffcdd2;
+}
